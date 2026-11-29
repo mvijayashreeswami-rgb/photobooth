@@ -3,72 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Retro Photobooth + Stickers</title>
+  <title>✦ dreambooth — aesthetic photobooth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #121214;
-      --panel: #1e1e24;
-      --accent: #ff4d8d;
-      --text: #f4f4f6;
-      --border: #32323c;
+      --bg-base: #fdf6f9;
+      --dot-color: #f3d5e3;
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: #f5d0e0;
+      --ink: #2b1e26;
+      --muted: #7d6371;
+      --pink: #ff5c97;
+      --pink-hover: #ff3d84;
+      --pink-soft: #ffe6f0;
+      --shadow: 0 18px 40px -12px rgba(185, 92, 134, 0.18);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: var(--ink);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 1.5rem 1rem;
-      gap: 1.25rem;
+      padding: 1.75rem 1rem 3rem;
+      gap: 1.5rem;
     }
 
-    h1 {
-      font-size: 1.6rem;
-      letter-spacing: -0.02em;
-    }
-
-    .workspace {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.75rem;
-      justify-content: center;
-      align-items: flex-start;
-      width: 100%;
-      max-width: 1060px;
-    }
-
-    .camera-box, .strip-box {
-      background: var(--panel);
-      padding: 1.25rem;
-      border-radius: 16px;
+    header {
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      gap: 0.25rem;
     }
 
-    .camera-box {
-      max-width: 520px;
+    .badge {
+      background: var(--pink-soft);
+      color: var(--pink);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid #ffc2d9;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.75rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    h1 span {
+      font-style: italic;
+      color: var(--pink);
+    }
+
+    .studio {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      align-items: flex-start;
       width: 100%;
+      max-width: 1120px;
     }
 
-    .video-wrapper {
+    .panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--card-border);
+      border-radius: 24px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .camera-panel {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .preview-panel {
+      align-items: center;
+      min-width: 320px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .video-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: #000;
-      border-radius: 12px;
+      background: #1a1216;
+      border-radius: 18px;
       overflow: hidden;
+      border: 2px solid var(--card-border);
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.25);
     }
 
     video {
@@ -76,7 +136,66 @@
       height: 100%;
       object-fit: cover;
       transform: scaleX(-1);
-      transition: filter 0.2s ease;
+      transition: filter 0.25s ease;
+    }
+
+    video.unmirrored {
+      transform: scaleX(1);
+    }
+
+    .cam-overlay-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .rec-pill {
+      background: rgba(25, 16, 21, 0.65);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff4d8d;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .icon-btn {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--card-border);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: #fff;
+      transform: translateY(-1px);
     }
 
     .countdown-overlay {
@@ -85,12 +204,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 6rem;
-      font-weight: 800;
+      font-family: 'Instrument Serif', serif;
+      font-size: 7rem;
+      font-style: italic;
       color: #fff;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 6px 28px rgba(255, 61, 132, 0.75);
       pointer-events: none;
       opacity: 0;
+      transition: opacity 0.15s;
     }
 
     .flash {
@@ -102,220 +223,565 @@
       transition: opacity 0.25s ease-out;
     }
 
-    .control-group {
+    /* Filter Pills */
+    .filter-strip {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      justify-content: center;
-      width: 100%;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+      scrollbar-width: none;
     }
 
-    select, button, input[type="color"] {
-      padding: 0.6rem 0.85rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #2a2a32;
-      color: var(--text);
-      font-size: 0.9rem;
+    .filter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--pink);
+    }
+
+    .pill-btn.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 92, 151, 0.3);
+    }
+
+    /* Grid Controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--card-border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--pink);
+    }
+
+    .color-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
     }
 
     input[type="color"] {
-      padding: 0.15rem;
-      width: 42px;
-      height: 38px;
+      -webkit-appearance: none;
+      border: 1.5px solid var(--card-border);
+      width: 100%;
+      height: 36px;
+      border-radius: 10px;
+      padding: 2px;
+      background: #fff;
+      cursor: pointer;
     }
 
-    button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    input[type="color"]::-webkit-color-swatch {
+      border: none;
+      border-radius: 7px;
+    }
+
+    .preset-dots {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      margin-top: 0.15rem;
+    }
+
+    .swatch-preset {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0,0,0,0.12);
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+
+    .swatch-preset:hover {
+      transform: scale(1.18);
+    }
+
+    /* Primary CTA */
+    .shutter-btn {
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #ff6aa2 0%, #ff478b 100%);
       color: #fff;
-      font-weight: 600;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -4px rgba(255, 71, 139, 0.45);
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
     }
 
-    button:disabled {
-      opacity: 0.45;
+    .shutter-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -4px rgba(255, 71, 139, 0.55);
+    }
+
+    .shutter-btn:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
-    .sticker-drawer {
-      width: 100%;
-      border-top: 1px solid var(--border);
-      padding-top: 0.85rem;
+    /* Stickers */
+    .sticker-box {
+      border-top: 1.5px dashed var(--card-border);
+      padding-top: 0.95rem;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .sticker-drawer span {
-      font-size: 0.8rem;
-      color: #aaa;
-      text-align: center;
+      gap: 0.65rem;
     }
 
     .sticker-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 0.35rem;
     }
 
     .sticker-btn {
-      font-size: 1.35rem;
-      padding: 0.35rem 0.55rem;
-      background: #26262e;
-      border-radius: 8px;
-      transition: transform 0.1s;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      background: #fff;
+      border: 1.5px solid var(--card-border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s;
     }
 
     .sticker-btn:hover {
       transform: scale(1.12);
-      background: #33333e;
+      border-color: var(--pink);
     }
 
-    .sticker-tools {
+    .sticker-actions {
       display: flex;
-      gap: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mini-btn {
+      padding: 0.38rem 0.65rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--card-border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .mini-btn:hover:not(:disabled) {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+
+    .mini-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .mini-btn.danger:hover:not(:disabled) {
+      border-color: #ef4444;
+      color: #ef4444;
+    }
+
+    /* Right Strip Canvas */
+    .canvas-stage {
+      background: repeating-conic-gradient(#f8eef3 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;
+      padding: 1rem;
+      border-radius: 18px;
+      border: 1.5px solid var(--card-border);
+      display: flex;
       justify-content: center;
       align-items: center;
-      margin-top: 0.25rem;
-    }
-
-    .sticker-tools button {
-      padding: 0.35rem 0.7rem;
-      font-size: 0.8rem;
     }
 
     canvas {
-      max-height: 550px;
+      max-height: 560px;
       width: auto;
+      max-width: 100%;
       border-radius: 4px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-      touch-action: none; /* Prevents mobile scrolling while dragging stickers */
+      box-shadow: 0 12px 28px rgba(43, 30, 38, 0.16);
+      touch-action: none;
       cursor: grab;
     }
 
     canvas:active {
       cursor: grabbing;
     }
+
+    .hint-text {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .download-row {
+      display: flex;
+      gap: 0.6rem;
+      width: 100%;
+    }
+
+    .secondary-btn {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--pink);
+      background: #fff;
+      color: var(--pink);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .secondary-btn:hover:not(:disabled) {
+      background: var(--pink-soft);
+    }
+
+    .secondary-btn.solid {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .secondary-btn.solid:hover:not(:disabled) {
+      background: #3e2b37;
+    }
+
+    .secondary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2.2rem; }
+      .sticker-grid { grid-template-columns: repeat(8, 1fr); }
+      .controls-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
-  <h1>📸 Retro Photobooth</h1>
+  <header>
+    <div class="badge">✦ digital photo studio</div>
+    <h1>dream<span>booth</span></h1>
+  </header>
 
-  <div class="workspace">
-    <!-- Left: Camera & Customization -->
-    <div class="camera-box">
-      <div class="video-wrapper">
+  <main class="studio">
+    <!-- Left Column: Camera & Studio Controls -->
+    <section class="panel camera-panel">
+      <div class="video-frame">
         <video id="video" autoplay playsinline></video>
+        <div class="cam-overlay-top">
+          <div class="rec-pill"><span class="rec-dot"></span> LIVE</div>
+          <button type="button" id="flipCamBtn" class="icon-btn" title="Flip Camera / Mirror">⇄ Flip</button>
+        </div>
         <div id="countdown" class="countdown-overlay"></div>
         <div id="flash" class="flash"></div>
       </div>
 
-      <div class="control-group">
-        <select id="filterSelect" title="Camera Filter">
-          <option value="none">Normal</option>
-          <option value="grayscale(100%) contrast(120%)">B&W Noir</option>
-          <option value="sepia(60%) contrast(110%) brightness(105%)">Vintage Warm</option>
-          <option value="contrast(125%) saturate(135%)">Y2K Pop</option>
-          <option value="brightness(108%) contrast(92%) saturate(85%)">Soft Pastel</option>
-        </select>
-
-        <select id="patternSelect" title="Frame Pattern">
-          <option value="solid">Solid Color</option>
-          <option value="grid">Y2K Grid</option>
-          <option value="checker">Checkerboard</option>
-          <option value="dots">Polka Dots</option>
-          <option value="cow">Cow Print</option>
-          <option value="stars">Starry Night</option>
-        </select>
-
-        <input type="color" id="frameColor" value="#ffffff" title="Base Frame Color" />
-        <input type="color" id="patternColor" value="#ff4d8d" title="Pattern Accent Color" />
+      <!-- Filter Pills -->
+      <div class="field">
+        <label>Aesthetic Filter</label>
+        <div class="filter-strip" id="filterPills">
+          <button type="button" class="pill-btn active" data-filter="none">Natural</button>
+          <button type="button" class="pill-btn" data-filter="brightness(107%) contrast(94%) saturate(88%) sepia(12%)">Milky Soft</button>
+          <button type="button" class="pill-btn" data-filter="contrast(122%) saturate(135%) brightness(103%)">Y2K Digi</button>
+          <button type="button" class="pill-btn" data-filter="sepia(48%) contrast(112%) brightness(104%) saturate(115%)">90s Film</button>
+          <button type="button" class="pill-btn" data-filter="grayscale(100%) contrast(128%) brightness(102%)">Noir B&W</button>
+          <button type="button" class="pill-btn" data-filter="hue-rotate(-10deg) saturate(125%) brightness(106%)">Peachy</button>
+        </div>
       </div>
 
-      <button id="startBtn" class="primary" style="width: 100%;">Start 4-Shot Strip</button>
+      <!-- Layout, Pattern, Colors & Caption -->
+      <div class="controls-grid">
+        <div class="field">
+          <label for="layoutSelect">Strip Layout</label>
+          <select id="layoutSelect">
+            <option value="strip4">4-Shot Classic Strip</option>
+            <option value="strip3">3-Shot Tall Strip</option>
+            <option value="grid4">2×2 Polaroid Grid</option>
+          </select>
+        </div>
 
-      <!-- Sticker Tray -->
-      <div class="sticker-drawer">
-        <span>Tap to add stickers • Drag on strip to position</span>
+        <div class="field">
+          <label for="patternSelect">Frame Style</label>
+          <select id="patternSelect">
+            <option value="solid">Clean Solid</option>
+            <option value="grid">Coquette Grid</option>
+            <option value="checker">Gingham Check</option>
+            <option value="dots">Polka Dots</option>
+            <option value="cow">Cow Print</option>
+            <option value="stars">Sparkle Stars</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Frame & Accent Colors</label>
+          <div class="color-row">
+            <input type="color" id="frameColor" value="#ffffff" title="Base Frame Color" />
+            <input type="color" id="patternColor" value="#ff85b3" title="Pattern Accent Color" />
+          </div>
+          <div class="preset-dots" title="Quick Aesthetic Palettes">
+            <button type="button" class="swatch-preset" style="background:#ffffff" data-base="#ffffff" data-accent="#ff85b3" title="Milk & Strawberry"></button>
+            <button type="button" class="swatch-preset" style="background:#ffe6f0" data-base="#ffe6f0" data-accent="#ff478b" title="Coquette Pink"></button>
+            <button type="button" class="swatch-preset" style="background:#fff9db" data-base="#fff9db" data-accent="#f59f00" title="Butter Cream"></button>
+            <button type="button" class="swatch-preset" style="background:#e7f5ff" data-base="#e7f5ff" data-accent="#4dabf7" title="Baby Blue"></button>
+            <button type="button" class="swatch-preset" style="background:#1c191d" data-base="#1c191d" data-accent="#ff6aa2" title="Midnight Y2K"></button>
+            <button type="button" class="swatch-preset" style="background:#f4fce3" data-base="#f4fce3" data-accent="#74b816" title="Matcha"></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="captionInput">Strip Caption & Font</label>
+          <input type="text" id="captionInput" maxlength="28" placeholder="dreambooth • today" />
+          <select id="fontSelect" style="margin-top: 0.25rem; padding: 0.35rem 0.6rem; font-size: 0.78rem;">
+            <option value="mono">Space Mono (Date Stamp)</option>
+            <option value="serif">Instrument Serif (Editorial)</option>
+            <option value="sans">Plus Jakarta (Clean)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" id="startBtn" class="shutter-btn">📸 Start Photo Session</button>
+
+      <!-- Sticker Studio -->
+      <div class="sticker-box">
+        <div class="section-label">
+          <span>Stickers & Doodles</span>
+          <label class="mini-btn" style="cursor:pointer;">
+            + Upload PNG
+            <input type="file" id="uploadStickerInput" accept="image/*" hidden />
+          </label>
+        </div>
+
         <div class="sticker-grid" id="stickerGrid">
-          <button class="sticker-btn" data-emoji="✨">✨</button>
-          <button class="sticker-btn" data-emoji="🎀">🎀</button>
-          <button class="sticker-btn" data-emoji="🍒">🍒</button>
-          <button class="sticker-btn" data-emoji="🦋">🦋</button>
-          <button class="sticker-btn" data-emoji="💿">💿</button>
-          <button class="sticker-btn" data-emoji="💖">💖</button>
-          <button class="sticker-btn" data-emoji="⭐">⭐</button>
-          <button class="sticker-btn" data-emoji="🧸">🧸</button>
-          <button class="sticker-btn" data-emoji="🍀">🍀</button>
-          <button class="sticker-btn" data-emoji="👾">👾</button>
+          <button type="button" class="sticker-btn" data-emoji="🎀">🎀</button>
+          <button type="button" class="sticker-btn" data-emoji="✨">✨</button>
+          <button type="button" class="sticker-btn" data-emoji="🍒">🍒</button>
+          <button type="button" class="sticker-btn" data-emoji="🦋">🦋</button>
+          <button type="button" class="sticker-btn" data-emoji="🍓">🍓</button>
+          <button type="button" class="sticker-btn" data-emoji="💖">💖</button>
+          <button type="button" class="sticker-btn" data-emoji="💿">💿</button>
+          <button type="button" class="sticker-btn" data-emoji="🧸">🧸</button>
+          <button type="button" class="sticker-btn" data-emoji="🦢">🦢</button>
+          <button type="button" class="sticker-btn" data-emoji="🌸">🌸</button>
+          <button type="button" class="sticker-btn" data-emoji="⭐">⭐</button>
+          <button type="button" class="sticker-btn" data-emoji="🎧">🎧</button>
+          <button type="button" class="sticker-btn" data-emoji="🐾">🐾</button>
+          <button type="button" class="sticker-btn" data-emoji="💌">💌</button>
+          <button type="button" class="sticker-btn" data-emoji="🫧">🫧</button>
+          <button type="button" class="sticker-btn" data-emoji="🍀">🍀</button>
         </div>
 
-        <div class="sticker-tools">
-          <button id="scaleDownBtn" disabled>Size -</button>
-          <button id="scaleUpBtn" disabled>Size +</button>
-          <button id="rotateBtn" disabled>Rotate ↻</button>
-          <button id="deleteStickerBtn" disabled style="color: #ff6b6b;">Delete</button>
+        <div class="sticker-actions">
+          <div>
+            <button type="button" class="mini-btn" id="scaleDownBtn" disabled>Size −</button>
+            <button type="button" class="mini-btn" id="scaleUpBtn" disabled>Size +</button>
+            <button type="button" class="mini-btn" id="rotateBtn" disabled>Rotate ↻</button>
+          </div>
+          <div>
+            <button type="button" class="mini-btn danger" id="deleteStickerBtn" disabled>Delete</button>
+            <button type="button" class="mini-btn danger" id="clearStickersBtn" disabled>Clear All</button>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Right: Live Interactive Strip -->
-    <div class="strip-box">
-      <canvas id="stripCanvas" width="400" height="1220"></canvas>
-      <button id="downloadBtn" disabled style="width: 100%;">Download PNG</button>
-    </div>
-  </div>
+    <!-- Right Column: Interactive Strip Preview -->
+    <section class="panel preview-panel">
+      <div class="section-label" style="width: 100%;">
+        <span>Live Strip Preview</span>
+        <span id="shotCounter" style="color: var(--pink);">0 / 4 shots</span>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="stripCanvas" width="400" height="1220"></canvas>
+      </div>
+
+      <p class="hint-text">💡 Tip: Tap any photo slot after shooting to retake just that shot.</p>
+
+      <div class="download-row">
+        <button type="button" id="retakeAllBtn" class="secondary-btn" disabled>Reset</button>
+        <button type="button" id="downloadBtn" class="secondary-btn solid" disabled>Save Photo Strip ↓</button>
+      </div>
+    </section>
+  </main>
 
   <script>
     const video = document.getElementById('video');
     const countdownEl = document.getElementById('countdown');
     const flashEl = document.getElementById('flash');
-    const filterSelect = document.getElementById('filterSelect');
+    const layoutSelect = document.getElementById('layoutSelect');
     const patternSelect = document.getElementById('patternSelect');
     const frameColorInput = document.getElementById('frameColor');
     const patternColorInput = document.getElementById('patternColor');
+    const captionInput = document.getElementById('captionInput');
+    const fontSelect = document.getElementById('fontSelect');
     const startBtn = document.getElementById('startBtn');
+    const retakeAllBtn = document.getElementById('retakeAllBtn');
     const downloadBtn = document.getElementById('downloadBtn');
+    const flipCamBtn = document.getElementById('flipCamBtn');
+    const shotCounter = document.getElementById('shotCounter');
     const canvas = document.getElementById('stripCanvas');
     const ctx = canvas.getContext('2d');
 
-    // Sticker controls
+    // Sticker toolbar elements
     const scaleDownBtn = document.getElementById('scaleDownBtn');
     const scaleUpBtn = document.getElementById('scaleUpBtn');
     const rotateBtn = document.getElementById('rotateBtn');
     const deleteStickerBtn = document.getElementById('deleteStickerBtn');
+    const clearStickersBtn = document.getElementById('clearStickersBtn');
+    const uploadStickerInput = document.getElementById('uploadStickerInput');
 
-    let capturedFrames = [];
-    let stickers = []; // { emoji, x, y, size, angle }
+    let currentFilter = 'none';
+    let isMirrored = true;
+    let facingMode = 'user';
+    let isShooting = false;
+
+    let capturedFrames = []; // Array of offscreen canvases or null
+    let slotRects = []; // Stores { x, y, w, h, index } for single-shot retake
+    let stickers = []; // { type: 'emoji'|'image', emoji?, img?, x, y, size, angle }
     let selectedStickerIndex = -1;
     let isDragging = false;
     let dragOffset = { x: 0, y: 0 };
+    let pointerDownPos = { x: 0, y: 0 };
 
-    // 1. Webcam Setup
+    // Layout configurations
+    const LAYOUTS = {
+      strip4: { width: 400, height: 1220, count: 4 },
+      strip3: { width: 400, height: 940, count: 3 },
+      grid4:  { width: 760, height: 670, count: 4 }
+    };
+
+    // 1. Synthesized Shutter Sound (Web Audio API)
+    function playShutterSound() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.09);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    // 2. Camera Initialization & Flip
     async function initCamera() {
       try {
+        if (video.srcObject) {
+          video.srcObject.getTracks().forEach(t => t.stop());
+        }
         const stream = await navigator.mediaDevices.getUserMedia({
-          video: { width: { ideal: 1280 }, height: { ideal: 960 }, facingMode: 'user' },
+          video: { width: { ideal: 1280 }, height: { ideal: 960 }, facingMode },
           audio: false
         });
         video.srcObject = stream;
       } catch (err) {
-        alert('Camera blocked or missing. Run on localhost or HTTPS.');
+        alert('Camera permission denied or unavailable. Make sure you are on HTTPS or localhost.');
       }
     }
 
-    filterSelect.addEventListener('change', () => {
-      video.style.filter = filterSelect.value;
+    flipCamBtn.addEventListener('click', () => {
+      facingMode = facingMode === 'user' ? 'environment' : 'user';
+      isMirrored = facingMode === 'user';
+      video.classList.toggle('unmirrored', !isMirrored);
+      initCamera();
     });
 
-    [patternSelect, frameColorInput, patternColorInput].forEach(el => {
+    // 3. Filter Pills
+    document.getElementById('filterPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-btn');
+      if (!btn) return;
+      document.querySelectorAll('#filterPills .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      video.style.filter = currentFilter;
+    });
+
+    // 4. Palette Swatches & Live Re-renders
+    document.querySelectorAll('.swatch-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        frameColorInput.value = btn.dataset.base;
+        patternColorInput.value = btn.dataset.accent;
+        renderStrip();
+      });
+    });
+
+    layoutSelect.addEventListener('change', () => {
+      const cfg = LAYOUTS[layoutSelect.value];
+      canvas.width = cfg.width;
+      canvas.height = cfg.height;
+      if (capturedFrames.length > cfg.count) {
+        capturedFrames = capturedFrames.slice(0, cfg.count);
+      }
+      updateShotCounter();
+      renderStrip();
+    });
+
+    [patternSelect, frameColorInput, patternColorInput, captionInput, fontSelect].forEach(el => {
       el.addEventListener('input', () => renderStrip());
     });
 
-    // 2. Pattern Generator
+    // 5. Aesthetic Frame Background Renderer
     function drawPatternBackground() {
       const base = frameColorInput.value;
       const accent = patternColorInput.value;
@@ -329,9 +795,9 @@
       ctx.save();
       if (pattern === 'grid') {
         ctx.strokeStyle = accent;
-        ctx.lineWidth = 1.5;
-        ctx.globalAlpha = 0.35;
-        const step = 25;
+        ctx.lineWidth = 1.25;
+        ctx.globalAlpha = 0.32;
+        const step = 24;
         for (let x = 0; x <= canvas.width; x += step) {
           ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
         }
@@ -340,8 +806,8 @@
         }
       } else if (pattern === 'checker') {
         ctx.fillStyle = accent;
-        ctx.globalAlpha = 0.25;
-        const size = 25;
+        ctx.globalAlpha = 0.22;
+        const size = 24;
         for (let y = 0; y < canvas.height; y += size) {
           for (let x = 0; x < canvas.width; x += size) {
             if (((x / size) + (y / size)) % 2 === 0) {
@@ -351,38 +817,41 @@
         }
       } else if (pattern === 'dots') {
         ctx.fillStyle = accent;
-        ctx.globalAlpha = 0.45;
-        const step = 30;
-        for (let y = 15; y < canvas.height; y += step) {
-          for (let x = 15; x < canvas.width; x += step) {
+        ctx.globalAlpha = 0.4;
+        const step = 28;
+        for (let y = 14; y < canvas.height; y += step) {
+          for (let x = 14; x < canvas.width; x += step) {
             const offsetX = (Math.floor(y / step) % 2 === 0) ? 0 : step / 2;
             ctx.beginPath();
-            ctx.arc(x + offsetX, y, 5, 0, Math.PI * 2);
+            ctx.arc(x + offsetX, y, 4.5, 0, Math.PI * 2);
             ctx.fill();
           }
         }
       } else if (pattern === 'cow') {
         ctx.fillStyle = accent;
         ctx.globalAlpha = 0.85;
-        // Deterministic organic blobs so they don't jitter on drag
         const spots = [
-          [30, 40, 45, 25, 0.3], [360, 120, 50, 30, -0.4], [20, 310, 40, 28, 0.5],
-          [380, 460, 55, 35, 0.2], [15, 620, 48, 22, -0.3], [375, 790, 42, 32, 0.6],
-          [25, 950, 50, 28, -0.2], [360, 1120, 45, 30, 0.4], [120, 1190, 35, 20, 0.1]
+          [25, 35, 42, 22, 0.3], [canvas.width - 30, 110, 48, 28, -0.4],
+          [18, 290, 38, 25, 0.5], [canvas.width - 20, 440, 50, 30, 0.2],
+          [15, 600, 45, 20, -0.3], [canvas.width - 25, 760, 40, 28, 0.6],
+          [22, 930, 48, 26, -0.2], [canvas.width - 35, 1100, 42, 28, 0.4]
         ];
         spots.forEach(([x, y, rx, ry, rot]) => {
-          ctx.beginPath();
-          ctx.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2);
-          ctx.fill();
+          if (y < canvas.height) {
+            ctx.beginPath();
+            ctx.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2);
+            ctx.fill();
+          }
         });
       } else if (pattern === 'stars') {
         ctx.fillStyle = accent;
-        ctx.font = '18px sans-serif';
+        ctx.globalAlpha = 0.7;
+        ctx.font = '16px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        for (let y = 20; y < canvas.height; y += 55) {
-          for (let x = 20; x < canvas.width; x += 55) {
-            const shift = (y % 110 === 0) ? 20 : 0;
+        for (let y = 20; y < canvas.height; y += 52) {
+          for (let x = 20; x < canvas.width; x += 52) {
+            const shift = (y % 104 === 0) ? 22 : 0;
             ctx.fillText('✦', x + shift, y);
           }
         }
@@ -394,68 +863,127 @@
       const r = parseInt(hex.substr(1, 2), 16);
       const g = parseInt(hex.substr(3, 2), 16);
       const b = parseInt(hex.substr(5, 2), 16);
-      return (((r * 299) + (g * 587) + (b * 114)) / 1000 >= 128) ? '#111111' : '#f4f4f6';
+      return (((r * 299) + (g * 587) + (b * 114)) / 1000 >= 128) ? '#2b1e26' : '#fdf6f9';
     }
 
-    // 3. Main Canvas Renderer
-    function renderStrip(includeSelectionRing = true) {
-      drawPatternBackground();
+    function computeSlotRects() {
+      const layout = layoutSelect.value;
+      slotRects = [];
 
-      const paddingX = 25;
-      const startY = 25;
-      const gapY = 18;
-      const photoW = 350;
-      const photoH = 262.5;
-
-      if (capturedFrames.length === 0) {
-        // Draw placeholder slots
-        ctx.fillStyle = 'rgba(0,0,0,0.12)';
-        for (let i = 0; i < 4; i++) {
-          const y = startY + i * (photoH + gapY);
-          ctx.fillRect(paddingX, y, photoW, photoH);
+      if (layout === 'strip4' || layout === 'strip3') {
+        const count = layout === 'strip4' ? 4 : 3;
+        const padX = 25;
+        const startY = 25;
+        const gapY = 18;
+        const w = 350;
+        const h = 262.5;
+        for (let i = 0; i < count; i++) {
+          slotRects.push({ x: padX, y: startY + i * (h + gapY), w, h, index: i });
         }
-        ctx.fillStyle = getContrastText(frameColorInput.value);
-        ctx.font = 'bold 16px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('PREVIEW STRIP', canvas.width / 2, canvas.height / 2);
-      } else {
-        capturedFrames.forEach((frameCanvas, index) => {
-          const y = startY + index * (photoH + gapY);
-          ctx.drawImage(frameCanvas, paddingX, y);
-        });
+      } else if (layout === 'grid4') {
+        const pad = 26;
+        const gap = 18;
+        const w = 345;
+        const h = 258.75;
+        for (let i = 0; i < 4; i++) {
+          const col = i % 2;
+          const row = Math.floor(i / 2);
+          slotRects.push({
+            x: pad + col * (w + gap),
+            y: pad + row * (h + gap),
+            w,
+            h,
+            index: i
+          });
+        }
       }
+    }
 
-      // Footer timestamp pill for readability over patterns
-      const dateStr = new Date().toLocaleDateString('en-IN', {
-        day: '2-digit', month: 'short', year: 'numeric'
+    // 6. Main Canvas Renderer
+    function renderStrip(forExport = false) {
+      drawPatternBackground();
+      computeSlotRects();
+
+      const textColor = getContrastText(frameColorInput.value);
+
+      slotRects.forEach((slot) => {
+        const frame = capturedFrames[slot.index];
+        ctx.save();
+        if (frame) {
+          ctx.drawImage(frame, slot.x, slot.y, slot.w, slot.h);
+        } else {
+          ctx.fillStyle = textColor === '#2b1e26' ? 'rgba(43, 30, 38, 0.07)' : 'rgba(255, 255, 255, 0.1)';
+          ctx.fillRect(slot.x, slot.y, slot.w, slot.h);
+
+          ctx.fillStyle = textColor;
+          ctx.globalAlpha = 0.45;
+          ctx.font = '600 13px "Space Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`SHOT 0${slot.index + 1}`, slot.x + slot.w / 2, slot.y + slot.h / 2);
+        }
+        ctx.restore();
       });
+
+      // Custom Caption / Date Footer
+      const defaultDate = new Date().toLocaleDateString('en-IN', {
+        day: '2-digit', month: 'short', year: 'numeric'
+      }).toLowerCase();
+      const captionText = captionInput.value.trim() || `dreambooth • ${defaultDate}`;
+
+      const fontChoice = fontSelect.value;
+      let fontSpec = '700 14px "Space Mono", monospace';
+      if (fontChoice === 'serif') fontSpec = 'italic 24px "Instrument Serif", serif';
+      if (fontChoice === 'sans') fontSpec = '700 14px "Plus Jakarta Sans", sans-serif';
+
       ctx.save();
+      ctx.font = fontSpec;
+      const textWidth = ctx.measureText(captionText).width;
+      const pillW = Math.min(canvas.width - 40, textWidth + 32);
+      const pillH = 32;
+      const pillX = (canvas.width - pillW) / 2;
+      const pillY = canvas.height - 48;
+
       ctx.fillStyle = frameColorInput.value;
-      ctx.fillRect(90, canvas.height - 52, 220, 30);
-      ctx.fillStyle = getContrastText(frameColorInput.value);
-      ctx.font = 'bold 15px monospace';
+      ctx.beginPath();
+      ctx.roundRect(pillX, pillY, pillW, pillH, 999);
+      ctx.fill();
+
+      ctx.fillStyle = textColor;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`PHOTOBOOTH • ${dateStr}`, canvas.width / 2, canvas.height - 37);
+      ctx.fillText(captionText, canvas.width / 2, pillY + pillH / 2 + 1);
       ctx.restore();
 
-      // Draw Stickers on top
+      // Stickers Layer
       stickers.forEach((s, idx) => {
         ctx.save();
         ctx.translate(s.x, s.y);
         ctx.rotate((s.angle * Math.PI) / 180);
-        ctx.font = `${s.size}px sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(s.emoji, 0, 0);
 
-        // Selection outline
-        if (includeSelectionRing && idx === selectedStickerIndex) {
-          ctx.strokeStyle = '#ff4d8d';
+        let drawW = s.size;
+        let drawH = s.size;
+
+        if (s.type === 'image' && s.img) {
+          const aspect = s.img.width / s.img.height;
+          if (aspect >= 1) {
+            drawH = s.size / aspect;
+          } else {
+            drawW = s.size * aspect;
+          }
+          ctx.drawImage(s.img, -drawW / 2, -drawH / 2, drawW, drawH);
+        } else {
+          ctx.font = `${s.size}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(s.emoji, 0, 2);
+        }
+
+        if (!forExport && idx === selectedStickerIndex) {
+          ctx.strokeStyle = '#ff478b';
           ctx.lineWidth = 2;
-          ctx.setLineDash([4, 4]);
-          const box = s.size * 1.15;
-          ctx.strokeRect(-box / 2, -box / 2, box, box);
+          ctx.setLineDash([5, 4]);
+          ctx.strokeRect(-drawW * 0.58, -drawH * 0.58, drawW * 1.16, drawH * 1.16);
         }
         ctx.restore();
       });
@@ -463,32 +991,35 @@
       updateStickerToolbar();
     }
 
-    // 4. Capture Sequence
+    // 7. Capture Logic
     const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
     async function runCountdown(seconds = 3) {
       countdownEl.style.opacity = '1';
       for (let i = seconds; i > 0; i--) {
         countdownEl.textContent = i;
-        await sleep(1000);
+        await sleep(950);
       }
       countdownEl.style.opacity = '0';
     }
 
     function triggerFlash() {
+      playShutterSound();
       flashEl.style.opacity = '1';
-      setTimeout(() => { flashEl.style.opacity = '0'; }, 120);
+      setTimeout(() => { flashEl.style.opacity = '0'; }, 140);
     }
 
     function snapFrame() {
       const offscreen = document.createElement('canvas');
-      offscreen.width = 350;
-      offscreen.height = 262.5;
+      offscreen.width = 700; // High-res capture for crisp strips
+      offscreen.height = 525;
       const oCtx = offscreen.getContext('2d');
 
-      oCtx.filter = filterSelect.value;
-      oCtx.translate(offscreen.width, 0);
-      oCtx.scale(-1, 1);
+      oCtx.filter = currentFilter;
+      if (isMirrored) {
+        oCtx.translate(offscreen.width, 0);
+        oCtx.scale(-1, 1);
+      }
 
       const videoRatio = video.videoWidth / video.videoHeight;
       const targetRatio = 4 / 3;
@@ -502,146 +1033,4 @@
         sy = (video.videoHeight - sh) / 2;
       }
 
-      oCtx.drawImage(video, sx, sy, sw, sh, 0, 0, offscreen.width, offscreen.height);
-      return offscreen;
-    }
-
-    startBtn.addEventListener('click', async () => {
-      if (!video.srcObject) return;
-      startBtn.disabled = true;
-      downloadBtn.disabled = true;
-      capturedFrames = [];
-      renderStrip();
-
-      for (let shot = 0; shot < 4; shot++) {
-        await runCountdown(3);
-        triggerFlash();
-        capturedFrames.push(snapFrame());
-        renderStrip();
-        if (shot < 3) await sleep(600);
-      }
-
-      startBtn.disabled = false;
-      downloadBtn.disabled = false;
-    });
-
-    // 5. Sticker Placement & Drag Logic
-    document.getElementById('stickerGrid').addEventListener('click', (e) => {
-      const btn = e.target.closest('.sticker-btn');
-      if (!btn) return;
-      stickers.push({
-        emoji: btn.dataset.emoji,
-        x: canvas.width / 2 + (Math.random() * 40 - 20),
-        y: canvas.height / 2 + (Math.random() * 40 - 20),
-        size: 52,
-        angle: 0
-      });
-      selectedStickerIndex = stickers.length - 1;
-      renderStrip();
-    });
-
-    function getCanvasCoords(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
-      return {
-        x: (clientX - rect.left) * scaleX,
-        y: (clientY - rect.top) * scaleY
-      };
-    }
-
-    function handlePointerDown(e) {
-      const pos = getCanvasCoords(e);
-      selectedStickerIndex = -1;
-
-      // Hit-test from top sticker down
-      for (let i = stickers.length - 1; i >= 0; i--) {
-        const s = stickers[i];
-        const hitRadius = s.size * 0.6;
-        if (Math.hypot(pos.x - s.x, pos.y - s.y) <= hitRadius) {
-          selectedStickerIndex = i;
-          isDragging = true;
-          dragOffset = { x: pos.x - s.x, y: pos.y - s.y };
-          // Bring selected sticker to front
-          const [picked] = stickers.splice(i, 1);
-          stickers.push(picked);
-          selectedStickerIndex = stickers.length - 1;
-          break;
-        }
-      }
-      renderStrip();
-    }
-
-    function handlePointerMove(e) {
-      if (!isDragging || selectedStickerIndex === -1) return;
-      e.preventDefault();
-      const pos = getCanvasCoords(e);
-      stickers[selectedStickerIndex].x = pos.x - dragOffset.x;
-      stickers[selectedStickerIndex].y = pos.y - dragOffset.y;
-      renderStrip();
-    }
-
-    function handlePointerUp() {
-      isDragging = false;
-    }
-
-    canvas.addEventListener('mousedown', handlePointerDown);
-    window.addEventListener('mousemove', handlePointerMove);
-    window.addEventListener('mouseup', handlePointerUp);
-
-    canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
-    window.addEventListener('touchmove', handlePointerMove, { passive: false });
-    window.addEventListener('touchend', handlePointerUp);
-
-    // 6. Sticker Toolbar Actions
-    function updateStickerToolbar() {
-      const hasSelection = selectedStickerIndex !== -1 && stickers[selectedStickerIndex];
-      scaleDownBtn.disabled = !hasSelection;
-      scaleUpBtn.disabled = !hasSelection;
-      rotateBtn.disabled = !hasSelection;
-      deleteStickerBtn.disabled = !hasSelection;
-    }
-
-    scaleUpBtn.addEventListener('click', () => {
-      if (selectedStickerIndex === -1) return;
-      stickers[selectedStickerIndex].size = Math.min(130, stickers[selectedStickerIndex].size + 10);
-      renderStrip();
-    });
-
-    scaleDownBtn.addEventListener('click', () => {
-      if (selectedStickerIndex === -1) return;
-      stickers[selectedStickerIndex].size = Math.max(24, stickers[selectedStickerIndex].size - 10);
-      renderStrip();
-    });
-
-    rotateBtn.addEventListener('click', () => {
-      if (selectedStickerIndex === -1) return;
-      stickers[selectedStickerIndex].angle = (stickers[selectedStickerIndex].angle + 15) % 360;
-      renderStrip();
-    });
-
-    deleteStickerBtn.addEventListener('click', () => {
-      if (selectedStickerIndex === -1) return;
-      stickers.splice(selectedStickerIndex, 1);
-      selectedStickerIndex = -1;
-      renderStrip();
-    });
-
-    // 7. Clean Export (hides selection dashed box before saving)
-    downloadBtn.addEventListener('click', () => {
-      renderStrip(false); // Render clean without selection ring
-      const link = document.createElement('a');
-      link.download = `photobooth-${Date.now()}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      renderStrip(true); // Restore selection ring in editor
-    });
-
-    // Boot
-    renderStrip();
-    initCamera();
-  </script>
-</body>
-</html>
+      oCtx.drawImage(video,
